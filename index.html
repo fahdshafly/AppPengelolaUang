@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maaly // Ultimate Multi-Goal Premium Finance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 25%, #cbd5e1 60%, #94a3b8 100%);
+            min-height: 100vh;
+            color: #0f172a;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ultimate Glassmorphism Background */
+        .glossy-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.25) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 75%, rgba(29, 78, 216, 0.18) 0%, transparent 55%),
+                        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .glossy-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06),
+                        inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .glossy-premium-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+            box-shadow: 0 25px 50px -12px rgba(30, 58, 138, 0.4),
+                        inset 0 1px 1px 0 rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glossy-premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%; width: 300%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.22), transparent);
+            transform: skewX(-25deg);
+            animation: glossShine 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes glossShine {
+            0% { left: -150%; }
+            30%, 100% { left: 150%; }
+        }
+
+        /* PREMIUM SPRING PHYSICS */
+        .interactive-element {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background-color 0.2s ease;
+        }
+        
+        .interactive-element:hover {
+            transform: translateY(-4px) scale(1.025);
+            box-shadow: 0 15px 30px -10px rgba(37, 99, 235, 0.25);
+        }
+
+        .interactive-element:active {
+            transform: translateY(2px) scale(0.92) !important;
+            box-shadow: 0 5px 12px -5px rgba(15, 23, 42, 0.15) !important;
+        }
+
+        .focus-input {
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .focus-input:focus {
+            transform: scale(1.02);
+            background-color: #ffffff !important;
+            box-shadow: 0 10px 25px -10px rgba(37, 99, 235, 0.2);
+        }
+
+        @keyframes professionalSplash {
+            0% { transform: scale(0.94); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .splash-anim { animation: professionalSplash 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        .splash-fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scale(1.04);
+        }
+
+        .fade-in-content { animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+    </style>
+</head>
+<body class="pb-32">
+
+    <div class="glossy-overlay"></div>
+
+    <div id="splashScreen" class="fixed inset-0 bg-[#f8fafc] z-50 flex flex-col justify-between px-6 py-12 max-w-md mx-auto shadow-2xl">
+        <div></div> 
+        <div class="text-center space-y-5 splash-anim">
+            <div class="w-28 h-28 mx-auto drop-shadow-2xl">
+                <svg viewBox="0 0 512 512" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="maalyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#60a5fa" />
+                            <stop offset="60%" stop-color="#2563eb" />
+                            <stop offset="100%" stop-color="#1d4ed8" />
+                        </linearGradient>
+                        <linearGradient id="maalyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fef08a" />
+                            <stop offset="50%" stop-color="#eab308" />
+                            <stop offset="100%" stop-color="#ca8a04" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M100,120 L220,240 L220,380 L150,380 L150,280 L100,200 Z" fill="url(#maalyBlue)" />
+                    <path d="M412,120 L292,240 L292,380 L362,380 L362,280 L412,200 Z" fill="url(#maalyBlue)" />
+                    <path d="M100,120 L256,260 L412,120 L312,220 L256,180 L200,220 Z" fill="url(#maalyBlue)" opacity="0.9" />
+                    <circle cx="256" cy="300" r="30" fill="url(#maalyGold)" stroke="#ffffff" stroke-width="2"/>
+                    <text x="256" y="308" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#1e3a8a" text-anchor="middle">Rp</text>
+                    <path d="M216,350 Q256,360 296,350 L296,360 Q256,370 216,360 Z" fill="url(#maalyGold)"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Maaly</h1>
+                <p class="text-xs text-slate-400 font-semibold tracking-wide">Kelola Uang, Wujudkan Tujuan</p>
+            </div>
+        </div>
+        <div class="text-center text-[10px] tracking-widest text-slate-400 font-bold uppercase">
+            Createby FahdShafly
+        </div>
+    </div>
+
+    <div id="loginScreen" class="fixed inset-0 z-40 hidden flex flex-col justify-between px-6 py-8 overflow-y-auto max-w-md mx-auto glossy-card rounded-2xl shadow-2xl">
+        <div class="text-center mt-2 space-y-3">
+            <div class="w-24 h-24 mx-auto drop-shadow-xl">
+                <svg viewBox="0 0 512 512" class="w-full h-full">
+                    <path d="M100,120 L220,240 L220,380 L150,380 L150,280 L100,200 Z" fill="url(#maalyBlue)" />
+                    <path d="M412,120 L292,240 L292,380 L362,380 L362,280 L412,200 Z" fill="url(#maalyBlue)" />
+                    <path d="M100,120 L256,260 L412,120 L312,220 L256,180 L200,220 Z" fill="url(#maalyBlue)" opacity="0.9" />
+                    <circle cx="256" cy="300" r="30" fill="url(#maalyGold)" stroke="#ffffff" stroke-width="2"/>
+                    <text x="256" y="308" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#1e3a8a" text-anchor="middle">Rp</text>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Sign In ke Maaly</h1>
+                <p class="text-xs text-slate-400 mt-0.5">Sistem presisi manajemen finansial mandiri</p>
+            </div>
+        </div>
+
+        <div class="my-auto space-y-4 pt-6">
+            <button type="button" onclick="loginDenganGoogle()" class="w-full py-3 bg-white text-slate-800 border border-slate-200/80 font-bold rounded-xl flex items-center justify-center gap-2.5 shadow-sm interactive-element text-xs uppercase tracking-wider">
+                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.466 0-6.277-2.81-6.277-6.277 0-3.466 2.81-6.277 6.277-6.277 1.488 0 2.85.522 3.916 1.39l3.053-3.053C18.91 1.944 15.776 1 12.24 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.897 0 10.854-4.23 11.24-10.057H12.24z"/>
+                </svg>
+                Masuk Lewat Akun Gmail
+            </button>
+
+            <div class="flex items-center my-1">
+                <div class="flex-1 h-[1px] bg-slate-200"></div>
+                <span class="px-3 text-[10px] text-slate-400 font-bold uppercase tracking-wider">atau data manual</span>
+                <div class="flex-1 h-[1px] bg-slate-200"></div>
+            </div>
+
+            <div class="bg-white/60 border border-white/80 rounded-2xl p-4 shadow-sm">
+                <form id="onboardingForm" class="space-y-3.5">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Nama Panggilan</label>
+                        <input type="text" id="loginNama" required placeholder="Nama Lengkap" class="w-full bg-white/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-500 focus-input">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Hari Ulang Tahun</label>
+                        <input type="date" id="loginUltah" required class="w-full bg-white/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-600 focus:outline-none focus:border-blue-500 focus-input">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Status Profesi</label>
+                        <select id="loginStatus" class="w-full bg-white/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-blue-500 focus-input">
+                            <option value="Pelajar / Mahasiswa">Pelajar / Mahasiswa</option>
+                            <option value="Pekerja / Freelancer">Pekerja / Freelancer</option>
+                            <option value="Wirausaha / Pengusaha">Wirausaha / Pengusaha</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full mt-2 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:bg-blue-700 interactive-element text-xs uppercase tracking-wider">
+                        Buka Dashboard Finansial
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center text-[10px] tracking-widest text-slate-400 font-bold uppercase mt-4">
+            Createby FahdShafly
+        </div>
+    </div>
+
+    <div id="loadingScreen" class="fixed inset-0 bg-[#f8fafc] z-50 hidden flex flex-col justify-center items-center px-6 max-w-md mx-auto shadow-2xl">
+        <div class="w-48 text-center space-y-2">
+            <div class="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+                <div id="splashLoaderBar" class="bg-blue-600 h-full transition-all duration-100" style="width: 0%;"></div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <span>Sinkronisasi...</span>
+                <span id="loadPercentage">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainDashboard" class="max-w-md mx-auto px-4 pt-6 hidden fade-in-content">
+        
+        <div class="flex justify-between items-center mb-5">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 drop-shadow-sm">
+                    <svg viewBox="0 0 512 512" class="w-full h-full">
+                        <path d="M100,120 L220,240 L220,380 L150,380 L150,280 L100,200 Z" fill="url(#maalyBlue)" />
+                        <path d="M412,120 L292,240 L292,380 L362,380 L362,280 L412,200 Z" fill="url(#maalyBlue)" />
+                        <path d="M100,120 L256,260 L412,120 L312,220 L256,180 L200,220 Z" fill="url(#maalyBlue)" opacity="0.9" />
+                        <circle cx="256" cy="300" r="30" fill="url(#maalyGold)" stroke="#ffffff" stroke-width="2"/>
+                        <text x="256" y="308" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#1e3a8a" text-anchor="middle">Rp</text>
+                    </svg>
+                </div>
+                <div>
+                    <h1 id="userGreeting" class="text-base font-bold text-slate-900">Hai, User</h1>
+                    <p id="userStatusTag" class="text-[9px] font-bold tracking-wide text-blue-600 uppercase bg-blue-50 border border-blue-100 px-2 py-0.5 rounded mt-0.5 inline-block"></p>
+                </div>
+            </div>
+            <button onclick="logout()" class="text-[11px] font-semibold px-2.5 py-1.5 border border-slate-200 bg-white/80 text-slate-500 rounded-lg hover:bg-slate-50 interactive-element">Log out</button>
+        </div>
+
+        <div class="glossy-premium-card rounded-2xl p-5 mb-4 text-white">
+            <p class="text-[10px] text-blue-100/70 uppercase tracking-widest font-bold mb-0.5">Total Saldo Aktif</p>
+            <h2 id="totalSaldo" class="text-2xl font-black tracking-tight mb-4">Rp 0</h2>
+            <div class="space-y-1">
+                <div class="flex justify-between text-[11px] text-blue-100/80">
+                    <span>Pemakaian Limit Bulanan</span>
+                    <span id="persenPengeluaran" class="font-bold">0%</span>
+                </div>
+                <div class="w-full bg-black/20 h-1.5 rounded-full overflow-hidden">
+                    <div id="progressBar" class="bg-white h-full w-[0%] rounded-full transition-all duration-500"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="glossy-card rounded-2xl p-3 flex items-center justify-between interactive-element">
+                <div>
+                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Budget Streak</h4>
+                    <span class="text-sm font-extrabold text-slate-800" id="lblStreakCount">0 Hari</span>
+                </div>
+                <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center font-bold text-xs" id="streakIcon">🔥</div>
+            </div>
+            <div class="glossy-card rounded-2xl p-3 flex items-center justify-between interactive-element">
+                <div>
+                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status Dompet</h4>
+                    <span class="text-xs font-extrabold text-slate-800 block mt-0.5" id="lblHealthTitle">Aman</span>
+                </div>
+                <div id="badgeHealthStatus" class="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/10"></div>
+            </div>
+        </div>
+
+        <div class="glossy-card rounded-2xl p-4 mb-4">
+            <h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                <span class="w-1 h-3 bg-blue-600 rounded-full"></span> Smart Budget Allocation
+            </h3>
+            <div class="mb-3.5">
+                <div class="relative">
+                    <span class="absolute left-3 top-2.5 text-xs font-bold text-slate-400">Rp</span>
+                    <input type="number" id="inputGaji" oninput="hitungAlokasiGaji()" placeholder="Masukkan Nominal Gaji Bulanan" class="w-full bg-white/70 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500 focus-input">
+                </div>
+            </div>
+            <div id="boxAlokasi" class="space-y-2 hidden">
+                <div class="flex justify-between items-center text-xs bg-white/70 p-2.5 border border-slate-200/40 rounded-xl interactive-element">
+                    <span class="text-slate-500">🛒 Kebutuhan Pokok (40%)</span>
+                    <span id="txtKebutuhan" class="font-bold text-slate-800">Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs bg-white/70 p-2.5 border border-slate-200/40 rounded-xl interactive-element">
+                    <span class="text-blue-600 font-medium">📈 Tabungan / Investasi (20%)</span>
+                    <span id="txtTabungan" class="font-bold text-blue-600">Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs bg-white/70 p-2.5 border border-slate-200/40 rounded-xl interactive-element">
+                    <span class="text-slate-500">☕ Uang Jajan (10%)</span>
+                    <span id="txtJajan" class="font-bold text-slate-800">Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs bg-white/70 p-2.5 border border-slate-200/40 rounded-xl interactive-element">
+                    <span class="text-slate-500">🤝 Uang Sosial (10%)</span>
+                    <span id="txtSosial" class="font-bold text-slate-800">Rp 0</span>
+                </div>
+            </div>
+            <div id="placeholderAlokasi" class="text-center text-[10px] text-slate-400 py-1">Kalkulasi otomatis siap dihitung setelah nominal diisi.</div>
+        </div>
+
+        <div class="glossy-card rounded-2xl p-4 mb-4">
+            <h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                <span class="w-1 h-3 bg-blue-600 rounded-full"></span> Multi Celengan Target Impian
+            </h3>
+
+            <div class="space-y-2 mb-4 bg-white/40 p-3 rounded-xl border border-white/60">
+                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">Tambah Target Baru</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="goalNama" placeholder="Nama Target (Contoh: Sepatu)" class="w-full bg-white/80 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500 focus-input">
+                    <input type="number" id="goalTargetHarga" placeholder="Harga (Rp)" class="w-full bg-white/80 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500 focus-input">
+                </div>
+                <button onclick="buatGoalBaru()" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-xs font-bold text-white rounded-xl shadow-sm interactive-element">
+                    + Daftarkan Rencana Celengan
+                </button>
+            </div>
+
+            <div id="containerBanyakGoal" class="space-y-4"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="bg-white/60 border border-slate-200/80 p-3.5 rounded-xl interactive-element">
+                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mb-0.5">Total Pemasukan</p>
+                <p id="totalPemasukan" class="text-sm font-bold text-emerald-600 truncate">+Rp 0</p>
+            </div>
+            <div class="bg-white/60 border border-slate-200/80 p-3.5 rounded-xl interactive-element">
+                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mb-0.5">Total Pengeluaran</p>
+                <p id="totalPengeluaran" class="text-sm font-bold text-rose-600 truncate">-Rp 0</p>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-bold text-xs text-slate-400 uppercase tracking-wider">Riwayat Log Keuangan</h3>
+                <button onclick="hapusSemua()" class="text-xs text-rose-500 hover:underline transition-colors interactive-element">Reset Log</button>
+            </div>
+            <div id="listTransaksi" class="space-y-2"></div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center space-y-2 pt-4 pb-12">
+            <div class="w-8 h-8 opacity-25">
+                <svg viewBox="0 0 512 512" class="w-full h-full">
+                    <path d="M100,120 L220,240 L220,380 L150,380 L150,280 L100,200 Z" fill="#1e40af" />
+                    <path d="M412,120 L292,240 L292,380 L362,380 L362,280 L412,200 Z" fill="#1e40af" />
+                </svg>
+            </div>
+            <div class="text-center text-[10px] tracking-widest text-slate-400 font-bold uppercase">
+                Createby FahdShafly
+            </div>
+        </div>
+    </div>
+
+    <div id="bottomNav" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto px-6 py-3 bg-white/70 backdrop-blur-xl border-t border-slate-200/60 flex justify-between items-center z-30 hidden shadow-xl">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-blue-600 interactive-element p-1 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        </button>
+        
+        <button onclick="toggleInputModal()" class="w-11 h-11 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-lg shadow-blue-600/20 transform -translate-y-3 border-4 border-white interactive-element">＋</button>
+        
+        <button onclick="toggleAnalyticsModal()" class="text-slate-600 hover:text-blue-600 interactive-element p-1 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+        </button>
+    </div>
+
+    <div id="inputModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-end justify-center">
+        <div class="bg-white border-t border-slate-200 w-full max-w-md rounded-t-2xl p-5 space-y-4 shadow-2xl">
+            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Tambah Log Keuangan</h4>
+            <form id="financeForm" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+                    <button type="button" id="btnPengeluaran" onclick="setJenis('pengeluaran')" class="py-2 rounded-lg text-xs font-bold bg-white text-rose-600 shadow-sm interactive-element">Pengeluaran</button>
+                    <button type="button" id="btnPemasukan" onclick="setJenis('pemasukan')" class="py-2 rounded-lg text-xs font-bold text-slate-500 interactive-element">Pemasukan</button>
+                </div>
+                <div><input type="number" id="nominal" required placeholder="Nominal Angka (Rp)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-500 focus-input"></div>
+                <div><input type="text" id="keterangan" required placeholder="Keterangan Catatan" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-500 focus-input"></div>
+                <div>
+                    <select id="kategori" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-blue-500 focus-input">
+                        <option value="🛒">🛒 Kebutuhan Pokok</option>
+                        <option value="📈">📈 Tabungan / Investasi</option>
+                        <option value="☕">☕ Uang Jajan</option>
+                        <option value="🤝">🤝 Uang Sosial</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="toggleInputModal()" class="py-2.5 bg-slate-100 rounded-xl text-xs font-bold text-slate-600 interactive-element">Batal</button>
+                    <button type="submit" class="py-2.5 bg-blue-600 text-white font-bold rounded-xl text-xs interactive-element">Simpan Log</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="analyticsModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-end justify-center">
+        <div class="bg-white border-t border-slate-200 w-full max-w-md rounded-t-2xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                    📊 Maaly Premium Insights
+                </h4>
+                <button onclick="toggleAnalyticsModal()" class="text-xs font-bold text-slate-400 hover:text-slate-600">Tutup</button>
+            </div>
+            
+            <div class="space-y-3.5 pt-1">
+                <div class="bg-blue-50/50 border border-blue-100 p-3.5 rounded-xl">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-0.5">Rasio Alokasi Pengeluaran / Gaji</p>
+                    <p id="anRasioGaji" class="text-base font-extrabold text-blue-700">0% Terpakai</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Mengalkulasi total pemakaian dana bersih dari nominal gaji bulanan aktif Anda.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-slate-50 border p-3 rounded-xl">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Total Transaksi</span>
+                        <span id="anTotalCount" class="text-sm font-extrabold text-slate-800">0 Kali</span>
+                    </div>
+                    <div class="bg-slate-50 border p-3 rounded-xl">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase block">Rerata Per Log</span>
+                        <span id="anRerata" class="text-sm font-extrabold text-slate-800">Rp 0</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Porsi Pemakaian per Kategori</h5>
+                    <div id="anKategoriList" class="space-y-1.5"></div>
+                </div>
+
+                <div class="bg-amber-50/60 border border-amber-100 p-3 rounded-xl">
+                    <span class="text-[9px] font-bold text-amber-700 uppercase block mb-0.5">💡 Tips Finansial Adaptif</span>
+                    <p id="anTipsText" class="text-[11px] text-amber-900 leading-relaxed">Belum ada data transaksi yang cukup untuk menyusun tips alokasi keuangan yang akurat.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let transaksiData = JSON.parse(localStorage.getItem('transaksi')) || [];
+        let userData = JSON.parse(localStorage.getItem('maaly_user')) || null;
+        let listGoalData = JSON.parse(localStorage.getItem('maaly_goals_list')) || []; 
+        let streakCount = parseInt(localStorage.getItem('maaly_streak')) || 0;
+        let lastActiveDate = localStorage.getItem('maaly_last_date') || "";
+        let jenisTerpilih = 'pengeluaran';
+        const limitBulanan = 5000000;
+
+        // Premium Web Audio API Haptic Engine Sound
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playHapticClickSound() {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime); 
+                osc.frequency.exponentialRampToValueAtTime(60, audioCtx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.06);
+            } catch(e) {}
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.interactive-element') || e.target.closest('button')) {
+                playHapticClickSound();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('splashScreen');
+            setTimeout(() => {
+                splash.classList.add('splash-fade-out');
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    checkSession(false); 
+                }, 600);
+            }, 1400);
+        });
+
+        function jalankanSistemLoading(callback) {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('loadingScreen').classList.remove('hidden');
+            const bar = document.getElementById('splashLoaderBar');
+            const percentText = document.getElementById('loadPercentage');
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 20) + 12; 
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').classList.add('hidden');
+                        callback(); 
+                    }, 200);
+                }
+                bar.style.width = progress + '%';
+                percentText.innerText = progress + '%';
+            }, 35);
+        }
+
+        function checkSession(pakeLoading = false) {
+            if (userData) {
+                const renderDashboard = () => {
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainDashboard').classList.remove('hidden');
+                    document.getElementById('bottomNav').classList.remove('hidden');
+                    document.getElementById('userGreeting').innerText = `Hai, ${userData.nama}`;
+                    document.getElementById('userStatusTag').innerText = userData.status;
+                    
+                    hitungStreakFinansial();
+                    updateAplikasi();
+                    renderBanyakGoal(); 
+                    
+                    if (localStorage.getItem('gajiSimpanan')) {
+                        document.getElementById('inputGaji').value = localStorage.getItem('gajiSimpanan');
+                        hitungAlokasiGaji();
+                    }
+                };
+                if (pakeLoading) jalankanSistemLoading(renderDashboard); else renderDashboard();
+            } else {
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('mainDashboard').classList.add('hidden');
+                document.getElementById('bottomNav').classList.add('hidden');
+            }
+        }
+
+        function loginDenganGoogle() {
+            const emailInput = prompt("Hubungkan dengan Akun Google Mail kamu:", "nama.kamu@gmail.com");
+            if (emailInput && emailInput.includes("@")) {
+                const namaClean = emailInput.split('@')[0].replace(/[._]/g, ' ');
+                userData = { 
+                    nama: namaClean.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '), 
+                    ultah: "2000-01-01", 
+                    status: "Pekerja / Freelancer" 
+                };
+                localStorage.setItem('maaly_user', JSON.stringify(userData));
+                checkSession(true);
+            } else if (emailInput !== null) {
+                alert("Format email salah. Gunakan tanda '@'.");
+            }
+        }
+
+        document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            userData = {
+                nama: document.getElementById('loginNama').value,
+                ultah: document.getElementById('loginUltah').value,
+                status: document.getElementById('loginStatus').value
+            };
+            localStorage.setItem('maaly_user', JSON.stringify(userData));
+            checkSession(true);
+        });
+
+        function hitungAlokasiGaji() {
+            const gaji = parseInt(document.getElementById('inputGaji').value) || 0;
+            if (gaji > 0) {
+                document.getElementById('boxAlokasi').classList.remove('hidden');
+                document.getElementById('placeholderAlokasi').classList.add('hidden');
+                localStorage.setItem('gajiSimpanan', gaji);
+                document.getElementById('txtKebutuhan').innerText = formatRupiah(gaji * 0.4);
+                document.getElementById('txtTabungan').innerText = formatRupiah(gaji * 0.2);
+                document.getElementById('txtJajan').innerText = formatRupiah(gaji * 0.1);
+                document.getElementById('txtSosial').innerText = formatRupiah(gaji * 0.1);
+            } else {
+                document.getElementById('boxAlokasi').classList.add('hidden');
+                document.getElementById('placeholderAlokasi').classList.remove('hidden');
+            }
+        }
+
+        function toggleInputModal() { document.getElementById('inputModal').classList.toggle('hidden'); }
+        
+        function toggleAnalyticsModal() {
+            const modal = document.getElementById('analyticsModal');
+            modal.classList.toggle('hidden');
+            if(!modal.classList.contains('hidden')) {
+                kalkulasiDataAnalisisPremium();
+            }
+        }
+
+        function kalkulasiDataAnalisisPremium() {
+            const gaji = parseInt(localStorage.getItem('gajiSimpanan')) || 0;
+            let totalPengeluaran = 0;
+            let katMap = { '🛒': 0, '📈': 0, '☕': 0, '🤝': 0 };
+            let katNames = { '🛒': 'Kebutuhan Pokok', '📈': 'Tabungan / Investasi', '☕': 'Uang Jajan', '🤝': 'Uang Sosial' };
+
+            transaksiData.forEach(item => {
+                if(item.jenis === 'pengeluaran') {
+                    totalPengeluaran += item.nominal;
+                    if(katMap[item.kategori] !== undefined) katMap[item.kategori] += item.nominal;
+                }
+            });
+
+            if (gaji > 0) {
+                let rasio = Math.round((totalPengeluaran / gaji) * 100);
+                document.getElementById('anRasioGaji').innerText = `${rasio}% dari Gaji Terpakai (${formatRupiah(totalPengeluaran)})`;
+            } else {
+                document.getElementById('anRasioGaji').innerText = `${formatRupiah(totalPengeluaran)} Terpakai (Gaji Belum Diisi)`;
+            }
+
+            document.getElementById('anTotalCount').innerText = `${transaksiData.length} Kali`;
+            let rerata = transaksiData.length > 0 ? Math.round(totalPengeluaran / transaksiData.length) : 0;
+            document.getElementById('anRerata').innerText = formatRupiah(rerata);
+
+            let katHtml = '';
+            for (let k in katMap) {
+                let pct = totalPengeluaran > 0 ? Math.round((katMap[k] / totalPengeluaran) * 100) : 0;
+                katHtml += `
+                    <div class="text-[11px] bg-slate-50/80 p-2 border border-slate-100 rounded-lg">
+                        <div class="flex justify-between font-medium text-slate-700 mb-1">
+                            <span>${k} ${katNames[k]}</span>
+                            <span class="font-bold">${formatRupiah(katMap[k])} (${pct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+                            <div class="bg-blue-600 h-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>`;
+            }
+            document.getElementById('anKategoriList').innerHTML = katHtml;
+
+            const tipsBox = document.getElementById('anTipsText');
+            if(totalPengeluaran === 0) {
+                tipsBox.innerText = "Belum ada pengeluaran tercatat. Pertahankan ritme hemat Anda dan pastikan mengalokasikan tabungan di awal.";
+            } else if(katMap['☕'] > katMap['📈']) {
+                tipsBox.innerText = "Peringatan: Porsi 'Uang Jajan' Anda mendominasi di atas 'Tabungan'. Coba pangkas pengeluaran impulsif demi kestabilan masa depan.";
+            } else if(totalPengeluaran > limitBulanan) {
+                tipsBox.innerText = "Beban pengeluaran sudah melewati batas ambang aman Rp 5 Juta. Harap rem pengeluaran non-primer secepatnya!";
+            } else {
+                tipsBox.innerText = "Struktur sirkulasi dana Anda tergolong cukup ideal. Pertahankan konsistensi pencatatan ini.";
+            }
+        }
+
+        function formatRupiah(angka) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka); }
+        
+        function logout() { 
+            if(confirm('Keluar dari sesi Maaly?')) { 
+                localStorage.clear(); userData = null; listGoalData = []; location.reload(); 
+            } 
+        }
+
+        // Fungsi Helper untuk Membuat Tanggal/Waktu yang Indah & Presisi
+        function buatStringWaktuLengkap() {
+            const sekarang = new Date();
+            const opsi = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+            return sekarang.toLocaleDateString('id-ID', opsi).replace('.', ':');
+        }
+
+        function updateAplikasi() {
+            let saldo = 0, pem = 0, peng = 0, html = '';
+            transaksiData.forEach(item => {
+                if(item.jenis === 'pemasukan') { pem += item.nominal; saldo += item.nominal; } else { peng += item.nominal; saldo -= item.nominal; }
+                
+                // Backup handle jika data lama belum memiliki property 'waktu'
+                const displayWaktu = item.waktu ? item.waktu : 'Baru saja';
+
+                html += `
+                    <div class="flex justify-between items-center bg-white/90 border border-slate-100 p-3 rounded-xl shadow-sm interactive-element">
+                        <div class="flex items-center gap-2.5 max-w-[70%]">
+                            <div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-xs border border-slate-100 shrink-0">${item.kategori}</div>
+                            <div class="truncate">
+                                <p class="text-xs font-bold text-slate-800 truncate">${item.keterangan}</p>
+                                <p class="text-[9px] text-slate-400 font-medium mt-0.5">${displayWaktu}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <p class="text-xs font-bold ${item.jenis === 'pemasukan' ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${item.jenis === 'pemasukan' ? '+' : '-'}${formatRupiah(item.nominal)}
+                            </p>
+                            <button onclick="hapusSatuTransaksi(${item.id})" class="w-4 h-4 rounded text-[9px] font-bold text-slate-300 hover:text-rose-500 transition-all interactive-element">✕</button>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('totalSaldo').innerText = formatRupiah(saldo);
+            document.getElementById('totalPemasukan').innerText = '+' + formatRupiah(pem);
+            document.getElementById('totalPengeluaran').innerText = '-' + formatRupiah(peng);
+            document.getElementById('listTransaksi').innerHTML = html || '<p class="text-center text-[11px] text-slate-400 py-6 italic">Belum ada catatan aktivitas.</p>';
+            
+            let p = (peng / limitBulanan) * 100; if(p > 100) p = 100;
+            document.getElementById('persenPengeluaran').innerText = Math.round(p) + '%';
+            if(document.getElementById('progressBar')) document.getElementById('progressBar').style.width = p + '%';
+            
+            prosesAnalisisKesehatanFinansial(saldo, peng);
+            localStorage.setItem('transaksi', JSON.stringify(transaksiData));
+        }
+
+        document.getElementById('financeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            transaksiData.unshift({ 
+                id: Date.now(), 
+                jenis: jenisTerpilih, 
+                nominal: parseInt(document.getElementById('nominal').value), 
+                keterangan: document.getElementById('keterangan').value, 
+                kategori: document.getElementById('kategori').value,
+                waktu: buatStringWaktuLengkap() // Menyimpan stempel waktu di sini
+            });
+            tambahStreakHariIni();
+            document.getElementById('financeForm').reset(); toggleInputModal(); updateAplikasi();
+        });
+
+        function setJenis(j) {
+            jenisTerpilih = j;
+            document.getElementById('btnPengeluaran').className = j === 'pengeluaran' ? "py-2 rounded-lg text-xs font-bold bg-white text-rose-600 shadow-sm interactive-element" : "py-2 rounded-lg text-xs font-bold text-slate-500 interactive-element";
+            document.getElementById('btnPemasukan').className = j === 'pemasukan' ? "py-2 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-sm interactive-element" : "py-2 rounded-lg text-xs font-bold text-slate-500 interactive-element";
+        }
+
+        function hapusSemua() { if(confirm('Reset semua catatan log transaksi?')) { transaksiData = []; updateAplikasi(); } }
+        function hapusSatuTransaksi(id) { transaksiData = transaksiData.filter(item => item.id !== id); updateAplikasi(); }
+
+        /* ================= ENGINE SCRIPT: MULTI CELENGAN TARGET ================= */
+        function buatGoalBaru() {
+            const nama = document.getElementById('goalNama').value.trim();
+            const target = parseInt(document.getElementById('goalTargetHarga').value);
+            if(!nama || isNaN(target) || target <= 0) return;
+            
+            let goalBaru = { id: Date.now(), nama: nama, target: target, terkumpul: 0 };
+            listGoalData.push(goalBaru);
+            localStorage.setItem('maaly_goals_list', JSON.stringify(listGoalData));
+            
+            document.getElementById('goalNama').value = ''; 
+            document.getElementById('goalTargetHarga').value = '';
+            renderBanyakGoal();
+        }
+
+        function renderBanyakGoal() {
+            const container = document.getElementById('containerBanyakGoal');
+            if(listGoalData.length === 0) {
+                container.innerHTML = '<p class="text-center text-[11px] text-slate-400 py-4 italic">Belum ada target impian. Buat target pertamamu di atas!</p>';
+                return;
+            }
+
+            let html = '';
+            listGoalData.forEach(goal => {
+                let pct = (goal.terkumpul / goal.target) * 100; if(pct > 100) pct = 100;
+                let IsSelesai = goal.terkumpul >= goal.target;
+
+                html += `
+                    <div class="bg-white/60 border border-slate-200/80 rounded-xl p-3.5 space-y-2.5 shadow-sm relative">
+                        <div class="flex justify-between items-start">
+                            <div class="max-w-[70%]">
+                                <span class="text-xs font-bold ${IsSelesai ? 'line-through text-slate-400' : 'text-slate-800'} block truncate">${goal.nama}</span>
+                                <span class="text-[10px] text-slate-400 mt-0.5 block">
+                                    <span class="text-blue-600 font-semibold">${formatRupiah(goal.terkumpul)}</span> / ${formatRupiah(goal.target)}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-black ${IsSelesai ? 'text-emerald-600 bg-emerald-50 border-emerald-100' : 'text-blue-600 bg-blue-50 border-blue-100'} border px-2 py-0.5 rounded-md">
+                                    ${Math.round(pct)}%
+                                </span>
+                                <button onclick="hapusGoal(${goal.id})" class="text-[10px] text-rose-400 hover:text-rose-600 font-bold px-1 py-0.5 interactive-element">Hapus</button>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r ${IsSelesai ? 'from-emerald-500 to-teal-500' : 'from-blue-500 to-indigo-500'} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+
+                        ${IsSelesai ? `
+                            <div class="text-[10px] text-emerald-600 font-bold flex items-center gap-1 bg-emerald-50/50 p-1.5 rounded-lg border border-emerald-100/50 justify-center">
+                                🎉 Target Terpenuhi! Gacor Banget.
+                            </div>
+                        ` : `
+                            <div class="flex gap-2 pt-0.5">
+                                <input type="number" id="inputSetor-${goal.id}" placeholder="Nominal Rp" class="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-[11px] text-slate-900 focus:outline-none focus:border-blue-500 focus-input">
+                                <button onclick="isiCelengan(${goal.id})" class="px-3.5 py-1 bg-blue-600 text-white text-[11px] font-bold rounded-lg shadow-sm interactive-element">Setor</button>
+                            </div>
+                        `}
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function isiCelengan(id) {
+            const inputElement = document.getElementById(`inputSetor-${id}`);
+            const nominalTabung = parseInt(inputElement.value);
+            if(isNaN(nominalTabung) || nominalTabung <= 0) return;
+
+            let index = listGoalData.findIndex(item => item.id === id);
+            if(index !== -1) {
+                listGoalData[index].terkumpul += nominalTabung;
+                
+                if(listGoalData[index].terkumpul >= listGoalData[index].target) {
+                    confetti({ particleCount: 120, spread: 70, origin: { y: 0.7 } });
+                }
+                
+                localStorage.setItem('maaly_goals_list', JSON.stringify(listGoalData));
+                renderBanyakGoal();
+            }
+        }
+
+        function hapusGoal(id) {
+            if(confirm('Hapus target celengan impian yang ini?')) {
+                listGoalData = listGoalData.filter(item => item.id !== id);
+                localStorage.setItem('maaly_goals_list', JSON.stringify(listGoalData));
+                renderBanyakGoal();
+            }
+        }
+
+        /* ================= SYSTEM ENGINE PENYOKONG DATA ================= */
+        function prosesAnalisisKesehatanFinansial(saldo, pengeluaran) {
+            const badge = document.getElementById('badgeHealthStatus');
+            const title = document.getElementById('lblHealthTitle');
+            if (transaksiData.length === 0) {
+                badge.className = "w-3 h-3 rounded-full bg-slate-300 ring-4 ring-slate-100"; title.innerText = "Netral"; return;
+            }
+            const rasioBeban = pengeluaran / limitBulanan;
+            if (saldo < 0 || rasioBeban >= 0.85) {
+                badge.className = "w-3 h-3 rounded-full bg-rose-500 ring-4 ring-rose-100"; title.innerText = "Kritis";
+            } else if (rasioBeban >= 0.5 && rasioBeban < 0.85) {
+                badge.className = "w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-100"; title.innerText = "Siaga";
+            } else {
+                badge.className = "w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-100"; title.innerText = "Sehat";
+            }
+        }
+
+        function dapatkanStringTanggalHariIni() {
+            const d = new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+        }
+
+        function hitungStreakFinansial() {
+            const hariIni = dapatkanStringTanggalHariIni();
+            if (lastActiveDate !== "") {
+                const selisihWaktu = new Date(hariIni) - new Date(lastActiveDate);
+                const selisihHari = selisihWaktu / (1000 * 60 * 60 * 24);
+                if (selisihHari > 1) { streakCount = 0; localStorage.setItem('maaly_streak', 0); }
+            }
+            updateStreakDOM();
+        }
+
+        function tambahStreakHariIni() {
+            const hariIni = dapatkanStringTanggalHariIni();
+            if (lastActiveDate !== hariIni) {
+                streakCount++; lastActiveDate = hariIni;
+                localStorage.setItem('maaly_streak', streakCount); localStorage.setItem('maaly_last_date', lastActiveDate);
+            }
+            updateStreakDOM();
+        }
+
+        function updateStreakDOM() {
+            document.getElementById('lblStreakCount').innerText = `${streakCount} Hari`;
+            const iconBox = document.getElementById('streakIcon');
+            if (streakCount >= 7) iconBox.innerText = "👑"; else if (streakCount > 0) iconBox.innerText = "🔥"; else iconBox.innerText = "⚡";
+        }
+    </script>
+</body>
+</html>
